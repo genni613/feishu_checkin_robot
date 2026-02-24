@@ -1,0 +1,1256 @@
+/* ========== 全局重置 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a2f 25%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 酷炫背景动画 - 已禁用 */
+/* body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+    linear-gradient(90deg, transparent 49%, rgba(0, 212, 255, 0.1) 50%, transparent 51%),
+    linear-gradient(0deg, transparent 49%, rgba(0, 212, 255, 0.1) 50%, transparent 51%);
+    background-size: 100px 100px;
+    animation: beamMove 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes beamMove {
+    0% {
+        background-position: 0 0, 0 0;
+    }
+    100% {
+        background-position: 100px 100px, 100px 100px;
+    }
+} */
+
+/* 粒子效果 - 已禁用 */
+/* body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+    radial-gradient(circle at 25% 30%, rgba(0, 212, 255, 0.3) 0%, transparent 30%),
+    radial-gradient(circle at 75% 70%, rgba(240, 147, 251, 0.3) 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 30%);
+    animation: particleFloat 10s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+} */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 流动光球装饰 */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 光晕装饰 - 柔和的大面积光晕 */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: glowPulse 8s ease-in-out infinite;
+}
+
+.glow-orb-1 {
+    width: 600px;
+    height: 600px;
+    top: -200px;
+    left: -200px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.4) 0%, transparent 70%);
+    animation-delay: 0s;
+}
+
+.glow-orb-2 {
+    width: 500px;
+    height: 500px;
+    bottom: -150px;
+    right: -150px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, transparent 70%);
+    animation-delay: -2.5s;
+}
+
+.glow-orb-3 {
+    width: 400px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(240, 147, 251, 0.3) 0%, transparent 70%);
+    animation-delay: -5s;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.2;
+        transform: scale(1.1);
+    }
+}
+
+/* 几何装饰 - 六边形轮廓 */
+.geo-shape {
+    position: absolute;
+    border: 1px solid;
+    opacity: 0.03;
+    animation: geoFloat 12s ease-in-out infinite;
+}
+
+.geo-shape-1 {
+    width: 300px;
+    height: 260px;
+    top: 10%;
+    right: -50px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border-color: #00d4ff;
+    animation-delay: 0s;
+}
+
+.geo-shape-2 {
+    width: 200px;
+    height: 173px;
+    bottom: 20%;
+    left: -30px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border-color: #7c3aed;
+    animation-delay: -4s;
+}
+
+.geo-shape-3 {
+    width: 150px;
+    height: 130px;
+    top: 60%;
+    right: 15%;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border-color: #f093fb;
+    animation-delay: -8s;
+}
+
+@keyframes geoFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+/* 粒子装饰 - 小光点 */
+.tech-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tech-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.8) 0%, transparent 70%);
+    animation: particleRise 10s ease-in-out infinite;
+}
+
+.tech-particle-1 {
+    top: 80%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.tech-particle-2 {
+    top: 70%;
+    left: 70%;
+    animation-delay: -2.5s;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.8) 0%, transparent 70%);
+}
+
+.tech-particle-3 {
+    top: 85%;
+    left: 45%;
+    animation-delay: -5s;
+    background: radial-gradient(circle, rgba(240, 147, 251, 0.8) 0%, transparent 70%);
+}
+
+.tech-particle-4 {
+    top: 75%;
+    left: 85%;
+    animation-delay: -7.5s;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.8) 0%, transparent 70%);
+}
+
+@keyframes particleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* 主内容区域 */
+.main-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ========== AI科技感增强 ========== */
+
+/* AI粒子背景 */
+.ai-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: particleFloat 8s ease-in-out infinite;
+}
+
+.particle-1 {
+    top: 20%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.particle-2 {
+    top: 60%;
+    left: 25%;
+    animation-delay: 1.5s;
+}
+
+.particle-3 {
+    top: 40%;
+    left: 75%;
+    animation-delay: 3s;
+}
+
+.particle-4 {
+    top: 80%;
+    left: 65%;
+    animation-delay: 4.5s;
+}
+
+.particle-5 {
+    top: 30%;
+    left: 85%;
+    animation-delay: 6s;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(20px, -30px) scale(1.5);
+        opacity: 0.8;
+    }
+}
+
+/* 神经网络背景 - 已禁用 */
+/* .neural-network {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.node {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: nodePulse 4s ease-in-out infinite;
+}
+
+.node-1 {
+    top: 15%;
+    left: 20%;
+    background: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    animation-delay: 0s;
+}
+
+.node-2 {
+    top: 35%;
+    left: 70%;
+    background: #7c3aed;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
+    animation-delay: 0.8s;
+}
+
+.node-3 {
+    top: 65%;
+    left: 30%;
+    background: #f093fb;
+    box-shadow: 0 0 20px rgba(240, 147, 251, 0.6);
+    animation-delay: 1.6s;
+}
+
+.node-4 {
+    top: 25%;
+    left: 80%;
+    background: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    animation-delay: 2.4s;
+}
+
+.node-5 {
+    top: 75%;
+    left: 60%;
+    background: #7c3aed;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
+    animation-delay: 3.2s;
+}
+
+.node-6 {
+    top: 50%;
+    left: 45%;
+    background: #f093fb;
+    box-shadow: 0 0 20px rgba(240, 147, 251, 0.6);
+    animation-delay: 4s;
+}
+
+@keyframes nodePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+} */
+
+/* ========== Logo区域 ========== */
+.logo-section {
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.logo-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    position: relative;
+    filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5));
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8));
+    }
+}
+
+.logo-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 25%, #f093fb 50%, #ff0080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 20px rgba(0, 212, 255, 0.4);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.title-text {
+    font-size: 38px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: gradientShift 3s linear infinite;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes gradientShift {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.subtitle {
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    animation: subtitleFadeIn 0.8s ease-out 0.4s backwards;
+}
+
+.slogan-text {
+    display: inline-block;
+    background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: wordFloat 3s ease-in-out infinite;
+    cursor: default;
+    user-select: none;
+}
+
+.slogan-text:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.slogan-text:nth-child(3) {
+    animation-delay: 0.2s;
+    background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.slogan-text:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.slogan-highlight {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 1.15em;
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+    position: relative;
+}
+
+.slogan-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a855f7, transparent);
+    transition: width 0.4s ease;
+}
+
+.subtitle:hover .slogan-highlight::after {
+    width: 100%;
+}
+
+.slogan-text:hover {
+    transform: translateY(-8px) scale(1.1);
+    filter: drop-shadow(0 8px 16px rgba(0, 255, 136, 0.4));
+}
+
+.slogan-text:nth-child(3):hover {
+    filter: drop-shadow(0 8px 16px rgba(255, 107, 157, 0.4));
+}
+
+.slogan-highlight:hover {
+    transform: translateY(-8px) scale(1.15);
+    filter: drop-shadow(0 12px 24px rgba(168, 85, 247, 0.5));
+}
+
+.slogan-space {
+    display: inline-block;
+    width: 6px;
+}
+
+@keyframes subtitleFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wordFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* 为每个单词添加入场动画 */
+.slogan-text {
+    opacity: 0;
+    animation: wordReveal 0.6s ease-out forwards, wordFloat 3s ease-in-out infinite;
+}
+
+.slogan-text:nth-child(1) {
+    animation-delay: 0.5s, 0s;
+}
+
+.slogan-text:nth-child(3) {
+    animation-delay: 0.7s, 0.2s;
+}
+
+.slogan-text:nth-child(5) {
+    animation-delay: 0.9s, 0.4s;
+}
+
+@keyframes wordReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ========== 标题和状态栏容器 ========== */
+.header-section {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: fadeInDown 0.6s ease-out 0.2s backwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.legend {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: legendPulse 3s ease-in-out infinite;
+}
+
+@keyframes legendPulse {
+    0%, 100% {
+        box-shadow:
+            0 4px 16px rgba(0, 0, 0, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    50% {
+        box-shadow:
+            0 4px 20px rgba(0, 212, 255, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.legend-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.legend-color::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.legend-item:hover .legend-color::after {
+    opacity: 1;
+}
+
+.legend-color.available {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+}
+
+.legend-color.available::after {
+    border: 1px solid rgba(0, 212, 255, 0.6);
+}
+
+.legend-color.locked {
+    background: linear-gradient(135deg, #00d4ff, #0099ff);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.7);
+    animation: lockedPulse 2s ease-in-out infinite;
+}
+
+.legend-color.locked::after {
+    border: 1px solid rgba(0, 212, 255, 0.9);
+}
+
+@keyframes lockedPulse {
+    0%, 100% {
+        box-shadow: 0 0 18px rgba(0, 212, 255, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 24px rgba(0, 212, 255, 0.9);
+        transform: scale(1.05);
+    }
+}
+
+/* ========== 座位区域容器 ========== */
+.seats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    padding: 20px 15px 20px 15px;
+    border-radius: 20px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(0, 212, 255, 0);
+    animation: fadeInUp 0.6s ease-out 0.4s backwards;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* 座位容器扫描动画效果 */
+.seats::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    animation: seatScan 4s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes seatScan {
+    0% {
+        left: -100%;
+    }
+    50%, 100% {
+        left: 100%;
+    }
+}
+
+/* 座位容器边框光晕动画 */
+.seats::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.5), rgba(124, 58, 237, 0.5), rgba(240, 147, 251, 0.5)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderGlow 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes borderGlow {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== 舞台行 ========== */
+.stage-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* 舞台光晕效果 */
+.stage-row::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    animation: stageGlow 4s ease-in-out infinite;
+}
+
+@keyframes stageGlow {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.stage-row svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    min-height: 50px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.4));
+}
+
+.screen-stage {
+    fill: rgba(0, 212, 255, 0.2);
+    stroke: #00d4ff;
+    stroke-width: 2;
+    transition: all 0.3s ease;
+}
+
+/* 舞台hover效果 */
+.stage-row:hover .screen-stage {
+    fill: rgba(0, 212, 255, 0.3);
+    stroke: #00d4ff;
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.8));
+}
+
+.screen-text {
+    fill: #00d4ff;
+    font-size: 18px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    }
+}
+
+/* ========== 座位网格容器（支持滑动） ========== */
+.seats-grid-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+.seats-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, auto)  /* 前3个seat-pair（6个座位） */
+        15px            /* 第1个过道 */
+        repeat(4, auto)  /* 中间4个seat-pair（8个座位） */
+        15px            /* 第2个过道 */
+        repeat(3, auto); /* 后3个seat-pair（6个座位） */
+    gap: 0px 0px;  /* seat-pair之间无间距 */
+    width: 100%;
+    min-width: min-content;
+}
+
+/* ========== 座位元素样式 ========== */
+.seat-pair {
+    display: flex;
+    gap: 0px;  /* pair内部两个座位紧贴 */
+}
+
+.aisle {
+    width: 15px;
+    height: 100%;
+    background: transparent;
+}
+
+.seat {
+    aspect-ratio: 1;
+    min-width: 50px;
+    max-width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+    position: relative;
+}
+
+/* 座位hover效果 */
+.seat:hover {
+    transform: translateY(-4px) scale(1.05);
+    filter: drop-shadow(0 8px 16px rgba(0, 212, 255, 0.3));
+}
+
+.seat:hover .seat-glow {
+    fill: rgba(0, 212, 255, 0.5);
+}
+
+.seat:hover .seat-border {
+    stroke: rgba(0, 212, 255, 0.7);
+    stroke-width: 2;
+}
+
+.seat svg {
+    width: 100%;
+    height: 100%;
+}
+
+.seat .seat-glow {
+    fill: rgba(0, 212, 255, 0.3);
+    transition: fill 0.3s ease;
+}
+
+.seat .seat-border {
+    fill: none;
+    stroke: rgba(0, 212, 255, 0.4);
+    stroke-width: 1.5;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.seat .seat-back {
+    fill: url(#grayGradient);
+    transition: fill 0.3s;
+}
+
+.seat .seat-cushion {
+    fill: url(#grayGradientLight);
+    transition: fill 0.3s;
+}
+
+.seat .seat-leg {
+    fill: url(#grayGradient);
+}
+
+.seat .seat-star {
+    fill: rgba(0, 212, 255, 0.3);
+    transition: fill 0.3s ease;
+}
+
+.seat .seat-text {
+    fill: #a0aec0;
+    font-size: 36px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.seat.locked .seat-back {
+    fill: url(#yellowGradient);
+}
+
+.seat.locked .seat-cushion {
+    fill: url(#yellowGradientLight);
+}
+
+.seat.locked .seat-star {
+    fill: rgba(0, 212, 255, 0.6);
+}
+
+.seat.locked .seat-text {
+    fill: #1a1a2e;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.seat.locked .seat-border {
+    stroke: rgba(0, 212, 255, 0.9);
+    stroke-width: 2;
+}
+
+/* 已签到座位的特殊hover效果 */
+.seat.locked:hover {
+    filter: drop-shadow(0 12px 24px rgba(0, 212, 255, 0.5));
+}
+
+.seat.locked:hover .seat-star {
+    fill: rgba(0, 212, 255, 0.8);
+    animation: starPulse 1s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ========== 消息提示 ========== */
+.message {
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 14px 18px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 14px;
+    display: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.4s ease-out;
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+.message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: currentColor;
+}
+
+/* 消息扫描效果 */
+.message::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: messageScan 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes messageScan {
+    0% {
+        left: -100%;
+    }
+    50%, 100% {
+        left: 100%;
+    }
+}
+
+.message.show {
+    display: block;
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.success {
+    background: linear-gradient(135deg, rgba(255, 119, 0, 0.25) 0%, rgba(255, 87, 34, 0.25) 100%);
+    color: #ffffff;
+    border-color: rgba(255, 119, 0, 0.8);
+    box-shadow:
+        0 6px 20px rgba(255, 119, 0, 0.5),
+        0 0 0 2px rgba(255, 152, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.message.success:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 24px rgba(255, 119, 0, 0.6),
+        0 0 0 3px rgba(255, 152, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.message.error {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.15) 0%, rgba(198, 40, 40, 0.15) 100%);
+    color: #ff6b6b;
+    border-color: rgba(244, 67, 54, 0.5);
+    box-shadow:
+        0 4px 16px rgba(244, 67, 54, 0.3),
+        inset 0 1px 0 rgba(244, 67, 54, 0.1);
+}
+
+.message.error:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 20px rgba(244, 67, 54, 0.4),
+        inset 0 1px 0 rgba(244, 67, 54, 0.15);
+}
+
+.message.info {
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.15) 0%, rgba(25, 118, 210, 0.15) 100%);
+    color: #00d4ff;
+    border-color: rgba(33, 150, 243, 0.5);
+    box-shadow:
+        0 4px 16px rgba(33, 150, 243, 0.3),
+        inset 0 1px 0 rgba(33, 150, 243, 0.1);
+}
+
+.message.info:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 20px rgba(33, 150, 243, 0.4),
+        inset 0 1px 0 rgba(33, 150, 243, 0.15);
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+    .title-text {
+        font-size: 28px;
+    }
+
+    .logo-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .seats {
+        padding: 15px 8px;
+    }
+
+    .seats-grid {
+        gap: 0px 30px;
+    }
+
+    .seat {
+        min-width: 40px;
+        max-width: 40px;
+    }
+
+    .seat .seat-text {
+        font-size: 30px;
+    }
+
+    .seat.locked .seat-text {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-text {
+        font-size: 24px;
+    }
+
+    .logo-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .legend {
+        font-size: 11px;
+        gap: 10px;
+    }
+
+    .seats-grid {
+        gap: 0px 20px;
+    }
+
+    .seat {
+        min-width: 35px;
+        max-width: 35px;
+    }
+
+    .seat .seat-text {
+        font-size: 26px;
+    }
+
+    .seat.locked .seat-text {
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 768px) {
+    /* 移动端布局，所有屏幕统一 */
+    .seat {
+        min-width: 50px;
+        max-width: 50px;
+    }
+
+    .seat .seat-text {
+        font-size: 36px;
+    }
+
+    .seat.locked .seat-text {
+        font-size: 28px;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* 移动端布局，所有屏幕统一 */
+    .seat {
+        min-width: 50px;
+        max-width: 50px;
+    }
+
+    .seat .seat-text {
+        font-size: 36px;
+    }
+
+    .seat.locked .seat-text {
+        font-size: 28px;
+    }
+}

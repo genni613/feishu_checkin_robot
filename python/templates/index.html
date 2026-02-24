@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XXXX公司年会签到</title>
+  <link rel="stylesheet" href="/public/index.css?v=2.0"/>
+
+  <!-- JSSDK -->
+  <script type="text/javascript" src="https://lf1-cdn-tos.bytegoofy.com/goofy/lark/op/h5-js-sdk-1.5.26.js"></script>
+
+  <!-- jQuery -->
+  <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+
+  <!-- VConsole 调试工具 -->
+  <script src="https://unpkg.com/vconsole/dist/vconsole.min.js"></script>
+  <script>
+    var vConsole = new window.VConsole();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+      <!-- 光晕装饰 -->
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+      <div class="glow-orb glow-orb-3"></div>
+
+      <!-- 几何装饰 -->
+      <div class="geo-shape geo-shape-1"></div>
+      <div class="geo-shape geo-shape-2"></div>
+      <div class="geo-shape geo-shape-3"></div>
+
+      <!-- 粒子装饰 -->
+      <div class="tech-particles">
+        <div class="tech-particle tech-particle-1"></div>
+        <div class="tech-particle tech-particle-2"></div>
+        <div class="tech-particle tech-particle-3"></div>
+        <div class="tech-particle tech-particle-4"></div>
+      </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+      <!-- Logo区域 -->
+      <div class="logo-section">
+        <div class="logo-icon">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00d4ff"/>
+                <stop offset="50%" style="stop-color:#7c3aed"/>
+                <stop offset="100%" style="stop-color:#f093fb"/>
+              </linearGradient>
+              <linearGradient id="crystalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00ff88"/>
+                <stop offset="50%" style="stop-color:#00d4ff"/>
+                <stop offset="100%" style="stop-color:#7c3aed"/>
+              </linearGradient>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9"/>
+                <stop offset="50%" style="stop-color:#00d4ff;stop-opacity:0.5"/>
+                <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0"/>
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <filter id="softGlow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- 外部六边形框架 -->
+            <g opacity="0.15">
+              <polygon points="50,2 87.5,27.5 87.5,72.5 50,98 12.5,72.5 12.5,27.5"
+                       fill="none" stroke="url(#logoGradient)" stroke-width="1">
+                <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="60s" repeatCount="indefinite"/>
+              </polygon>
+            </g>
+
+            <!-- 中间六边形 -->
+            <g opacity="0.3">
+              <polygon points="50,10 80,30 80,70 50,90 20,70 20,30"
+                       fill="none" stroke="url(#logoGradient)" stroke-width="1.5">
+                <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="40s" repeatCount="indefinite"/>
+              </polygon>
+            </g>
+
+            <!-- 内部六边形 -->
+            <polygon points="50,18 73,34 73,66 50,82 27,66 27,34"
+                     fill="none" stroke="url(#logoGradient)" stroke-width="2" opacity="0.5">
+              <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="30s" repeatCount="indefinite"/>
+            </polygon>
+
+            <!-- 晶体结构线 -->
+            <g opacity="0.4">
+              <line x1="50" y1="18" x2="50" y2="82" stroke="url(#logoGradient)" stroke-width="1"/>
+              <line x1="27" y1="34" x2="73" y2="66" stroke="url(#logoGradient)" stroke-width="1"/>
+              <line x1="73" y1="34" x2="27" y2="66" stroke="url(#logoGradient)" stroke-width="1"/>
+            </g>
+
+            <!-- 晶体顶点装饰 -->
+            <g>
+              <circle cx="50" cy="18" r="2.5" fill="url(#crystalGradient)" filter="url(#glow)">
+                <animate attributeName="r" values="2.5;3;2.5" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="73" cy="34" r="2.5" fill="url(#logoGradient)" filter="url(#glow)">
+                <animate attributeName="r" values="2.5;3;2.5" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="73" cy="66" r="2.5" fill="url(#logoGradient)" filter="url(#glow)">
+                <animate attributeName="r" values="2.5;3;2.5" dur="3s" begin="1s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="50" cy="82" r="2.5" fill="url(#logoGradient)" filter="url(#glow)">
+                <animate attributeName="r" values="2.5;3;2.5" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="27" cy="66" r="2.5" fill="url(#logoGradient)" filter="url(#glow)">
+                <animate attributeName="r" values="2.5;3;2.5" dur="3s" begin="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="27" cy="34" r="2.5" fill="url(#logoGradient)" filter="url(#glow)">
+                <animate attributeName="r" values="2.5;3;2.5" dur="3s" begin="2.5s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+
+            <!-- 核心晶体 -->
+            <polygon points="50,30 65,40 65,60 50,70 35,60 35,40"
+                     fill="url(#coreGlow)" stroke="url(#crystalGradient)" stroke-width="2" filter="url(#softGlow)">
+              <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.6;0.9;0.6" dur="4s" repeatCount="indefinite"/>
+            </polygon>
+
+            <!-- 内部核心 -->
+            <polygon points="50,38 58,43 58,57 50,62 42,57 42,43"
+                     fill="url(#crystalGradient)" filter="url(#softGlow)">
+              <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+            </polygon>
+
+            <!-- 中心能量点 -->
+            <circle cx="50" cy="50" r="4" fill="#ffffff" filter="url(#softGlow)">
+              <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- 轨道粒子 -->
+            <circle cx="50" cy="5" r="1.5" fill="#00ff88" filter="url(#glow)">
+              <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="50" cy="5" r="1.5" fill="#f093fb" filter="url(#glow)">
+              <animateTransform attributeName="transform" type="rotate" from="180 50 50" to="540 50 50" dur="8s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+        </div>
+        <h1 class="title">
+          <span class="title-text">XXXX公司</span>
+        </h1>
+        <p class="subtitle">
+          <span class="slogan-text">Code</span>
+          <span class="slogan-space"></span>
+          <span class="slogan-text">the</span>
+          <span class="slogan-space"></span>
+          <span class="slogan-text slogan-highlight">Future</span>
+        </p>
+      </div>
+
+      <!-- 标题和状态栏容器 -->
+      <div class="header-section">
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-color available"></span>
+            <span class="legend-text">未签到</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color locked"></span>
+            <span class="legend-text">已签到</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 座位区域（包含舞台和座位网格） -->
+      <div class="seats" id="seatsContainer"></div>
+      <div class="message" id="message"></div>
+    </div>
+  </div>
+
+  <!-- SVG 座位图标定义 -->
+  <svg style="display: none;">
+    <defs>
+      <!-- 科技灰渐变（未签到） -->
+      <linearGradient id="grayGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#4a5568;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#2d3748;stop-opacity:1" />
+      </linearGradient>
+
+      <linearGradient id="grayGradientLight" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#718096;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#4a5568;stop-opacity:1" />
+      </linearGradient>
+
+      <!-- 青色渐变（已签到） -->
+      <linearGradient id="yellowGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+      </linearGradient>
+
+      <linearGradient id="yellowGradientLight" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#67e8f9;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- 根据服务端传来的参数login_info判断走免登流程还是直接展示用户信息 -->
+  <script>
+    const login_info = '{{ login_info }}';
+    console.log("login info: ", login_info);
+    if (login_info == "alreadyLogin") {
+      const user_info = JSON.parse('{{ user_info | tojson | safe }}');
+      console.log("user: ", user_info.name);
+      $(document).ready(function() {
+        // 已登录，加载座位
+        loadSeats();
+      });
+    } else {
+      $(document).ready(function() {
+        // 未登录，执行免登
+        apiAuth();
+      });
+    }
+  </script>
+
+  <!-- 引入签到 JS -->
+  <script src="/public/index.js?v=2.0"></script>
+</body>
+</html>
