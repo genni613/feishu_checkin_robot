@@ -142,7 +142,7 @@ python --version
 3. 填写应用名称（如：XXXX公司年会签到）
 4. 创建成功后，进入应用详情页
 
-![创建应用](doc_images/image0.png)
+![创建应用](python/doc_images/image0.png)
 
 #### 1.2 获取应用凭证
 
@@ -346,7 +346,7 @@ python server.py
    - **桌面端主页**：`http://192.168.1.100:30005/` （替换为实际IP）
    - **移动端主页**：`http://192.168.1.100:30005/`
 
-![配置网页地址](doc_images/image2.png)
+![配置网页地址](python/doc_images/image2.png)
 
 ### 8.2 配置重定向URL和H5可信域名
 
@@ -354,7 +354,7 @@ python server.py
 2. 在**重定向 URL**中添加：`http://192.168.1.100:30005/callback`
 3. 在**H5可信域名**中添加：`http://192.168.1.100:30005`
 
-![配置安全设置](doc_images/image3.png)
+![配置安全设置]python/doc_images/image3.png)
 
 > ⚠️ **重要**：
 > - 重定向URL末尾必须包含 `/callback`
@@ -387,7 +387,7 @@ python server.py
 4. 点击打开应用
 5. 如果配置正确，会看到签到页面并自动获取用户信息
 
-![移动端效果](doc_images/demo.png)
+![移动端效果](python/doc_images/demo.png)
 
 **调试技巧：**
 - 确保手机和电脑在同一局域网
@@ -691,11 +691,7 @@ sudo systemctl enable checkin
 - [Web Geolocation API - MDN](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)
 - [Flask 官方文档](https://flask.palletsprojects.com/)
 
-## 许可证
 
-MIT License
-
----
 
 ## 附录
 
